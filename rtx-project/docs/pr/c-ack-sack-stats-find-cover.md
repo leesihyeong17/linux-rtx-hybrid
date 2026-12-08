@@ -139,7 +139,7 @@ python3 summarize.py serial-<v>.log
 | 문제 | 원인 | 처리 |
 | --- | --- | --- |
 | D의 RENEGING 시나리오가 실패 (`RTX_PACKET FAIL reneged retransmit range`, `logs/serial-reneging-original-fail.log` 444행. #17 이전 main + 카운터 6개, 11/13 빌드 커널) | 커널 문제가 아니다. SACK 직후 RACK이 보낸 offset 0 재전송(`C_SACK_POINT lost=1 retrans=1`)이 tun에 남아 있었다. peer는 reneging 뒤 처음 읽은 데이터 패킷을 그 재전송으로 판정해서 offset 0을 받고 실패했다 (수정 후 로그: `C_RENEG_DATA offset=0` 다음 `offset=1000`) | 로컬 사본에서 offset<1000 패킷을 건너뛰게 고쳐 재실행하니 통과했다 (`serial-reneging-fixed-6counter.log`, 이번 두 커널에서도 통과). `packet_peer.c`는 D 소유라 이 PR에 넣지 않고 #19에 수정 제안으로 전달한다 |
-| 첫 카운터 커밋(`37f4f8c51`, 미push)의 메시지가 `[c] rtx:` 형식 | AGENTS.md 이전 관례 | 새 main 위에 `feat:` 형식으로 다시 만들었다. 옛 브랜치는 push하지 않는다 |
+| 첫 카운터 커밋(`37f4f8c51`, 미push)의 메시지가 `[c] rtx:` 형식 | 팀 커밋 규칙 이전 관례 | 새 main 위에 `feat:` 형식으로 다시 만들었다. 옛 브랜치는 push하지 않는다 |
 | sweep 첫 초안에서 checkpatch 경고 3건 | 블록 주석 형식, 80열 초과 | 고친 뒤 0건 |
 
 이 PR의 커널 코드 자체에서 실패한 실행은 없다.

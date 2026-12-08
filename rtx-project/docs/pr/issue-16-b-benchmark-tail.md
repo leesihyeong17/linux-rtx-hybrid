@@ -111,7 +111,7 @@ python3 -B -m unittest discover -s rtx-project/tests/runtime -p 'test_*.py' -v
   - `net/ipv4/tcp_rtx_selftest.c`: 이 PR의 cache/tail 검사와 #21 sweep·#33 `rtx_n_bucket` 검사를 모두 유지, init에서 셋 다 호출
   - `tests/benchmark/apply_overlay.py`: 승격 anchor를 `rtx_stat_inc(sk, RTX_STAT_PROMOTE);`로 갱신 (텍스트 충돌은 없었지만 #33 API 변경으로 anchor가 사라짐)
 
-| 검증 (Claude 클라우드 x86_64, gcc 13.3.0) | 결과 | 증거 (`rtx-project/evidence/A/1123_merge25/`) |
+| 검증 (클라우드 x86_64, gcc 13.3.0) | 결과 | 증거 (`rtx-project/evidence/A/1123_merge25/`) |
 | --- | --- | --- |
 | 모두 off RB 기본형, main vs merge 기계어 (TCP 오브젝트 8개) | 8/8 SAME | `objdiff_rb_main_vs_merge_ref.txt` |
 | HYBRID K=16·TAIL off·DEBUG/STATS off, #25 head vs merge | 8/8 SAME → merge가 만든 기계어 변화 없음 | `objdiff_hyb16_pr25_vs_merge_ref.txt` |

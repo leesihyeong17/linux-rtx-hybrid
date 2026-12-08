@@ -25,7 +25,7 @@ API·도메인 영향: 없음 (문서만 변경). 문서에 적은 계약은 PR 
 
 | 선택지 | 판단 |
 | --- | --- |
-| 계획대로 RB용 `rtx_merge_next`/`rtx_merge_unlink` 추가 | 기각. `rtx_shift_token`과 기능이 겹친다(`AGENTS.md` 2절: 같은 기능 중복 구현 금지). 호출부도 이미 token을 쓴다 |
+| 계획대로 RB용 `rtx_merge_next`/`rtx_merge_unlink` 추가 | 기각. `rtx_shift_token`과 기능이 겹친다(팀 작업 규칙: 같은 기능 중복 구현 금지). 호출부도 이미 token을 쓴다 |
 | `rtx_shift_commit(remove=false)`에 DEBUG 경계 검사 추가 | 이번 범위 밖. 2.5절 근거상 부분 shift는 소속을 바꿀 수 없다. 검사를 넣을지는 C 사후 확인 뒤 후속으로 논의 |
 | 계약을 issue-14 문서에만 두고 A 문서는 링크만 | 기각. C 질문의 답과 경로별 표는 A 문서 2절(공개 API 계약)에 있어야 찾을 수 있다. 설계 근거와 B 검증 결과는 복제하지 않고 링크로 둔다 |
 
@@ -36,7 +36,7 @@ API·도메인 영향: 없음 (문서만 변경). 문서에 적은 계약은 PR 
 | 계약 내용과 코드 일치 | `include/net/tcp_rtx.h` 172–193, 470–533행, `net/ipv4/tcp_input.c` 1285–1370행, `net/ipv4/tcp_output.c` `tcp_trim_head`·`tcp_collapse_retrans`·`tcp_send_synack`를 읽고 대조 | 일치 (코드 읽기) |
 | `rtx_shift_*` 호출부 | `grep -rn "rtx_shift_" net/ include/` | 커널은 `tcp_shifted_skb` 1곳, 나머지는 selftest |
 | 공백 오류 | `git diff --check` | 오류 없음 |
-| 커널 빌드·부팅·selftest | — | 해당 없음. 문서만 변경했으므로 재빌드하지 않음 (`AGENTS.md` 4절) |
+| 커널 빌드·부팅·selftest | — | 해당 없음. 문서만 변경했으므로 재빌드하지 않음 (팀 작업 규칙) |
 | first(L)에서 부분 shift | (머지 후) C의 #23 `c_shift_boundary`, A가 main `1806040` + #23 merge로 QEMU 재실행 | 계약과 일치, BVERIFY 실패 0 (11/23 갱신) |
 | 사이 구간 API 호출 시 WARN | — | **미실행** |
 

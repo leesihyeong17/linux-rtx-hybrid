@@ -1,6 +1,6 @@
 # A objdiff — TCP 오브젝트 기계어 비교
 date:        2026-11-23 13:50 KST
-device:      Claude 클라우드 x86_64 (x86_64)
+device:      클라우드 x86_64 (x86_64)
 compiler:    gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
 base:        4e204ffda docs: #25 PR과 검증 커밋 연결
 target:      78ddfe845 chore: main 반영 merge — #21·#33과의 충돌 해결
