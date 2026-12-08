@@ -194,7 +194,7 @@ PY
 if [ -n "$LOG" ]; then
 	{
 		echo "# a_stats_qemu.sh $(date +%F)"
-		echo "# machine: $(uname -m) QEMU TCG (Claude cloud), compiler: $($CC --version | head -1)"
+		echo "# machine: $(uname -m) QEMU TCG (cloud), compiler: $($CC --version | head -1)"
 		echo "# commit: $(git rev-parse --short=7 HEAD)$(git diff --quiet HEAD -- include net || echo ' +dirty')"
 		echo "# config: tinyconfig + TCP_RTX_DEBUG=y TCP_RTX_STATS=y" \
 		     "$([ "$HYB" = 1 ] && echo "TCP_RTX_HYBRID=y RECENT_MAX=$K" || echo "RB backend")"

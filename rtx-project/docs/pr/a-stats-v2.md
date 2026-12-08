@@ -75,7 +75,7 @@ n_ack 0 0
 
 ## 4. 검증 방법과 결과
 
-환경: Claude 작업 환경(x86_64 클라우드), gcc 13.3.0. 성능 수치는 없다.
+환경: 클라우드 작업 환경(x86_64), gcc 13.3.0. 성능 수치는 없다.
 
 | 검증 | 명령·설정 | 결과 |
 | --- | --- | --- |
@@ -101,7 +101,7 @@ n_ack 0 0
 | QEMU 하이브리드 | [`evidence/A/1116_stats_qemu_hyb16.txt`](../../evidence/A/1116_stats_qemu_hyb16.txt) |
 | QEMU RB | [`evidence/A/1116_stats_qemu_rb.txt`](../../evidence/A/1116_stats_qemu_rb.txt) |
 
-증거 파일의 `commit` 값은 Claude 작업 환경의 로컬 커밋이다. 패치를 `git am`으로 적용하면 해시가 바뀐다. 커널 변경의 동일성은 patch-id(`git show <커널 커밋> | git patch-id --stable`)로 확인한다: `337d47591e84`.
+증거 파일의 `commit` 값은 클라우드 작업 환경의 로컬 커밋이다. 패치를 `git am`으로 적용하면 해시가 바뀐다. 커널 변경의 동일성은 patch-id(`git show <커널 커밋> | git patch-id --stable`)로 확인한다: `337d47591e84`.
 
 ## 6. 실패와 수정
 

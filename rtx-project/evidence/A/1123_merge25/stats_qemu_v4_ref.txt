@@ -1,5 +1,5 @@
 # a_stats_qemu.sh 2026-11-23
-# machine: x86_64 QEMU TCG (Claude cloud), compiler: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+# machine: x86_64 QEMU TCG (cloud), compiler: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
 # commit: 78ddfe8
 # config: tinyconfig + TCP_RTX_DEBUG=y TCP_RTX_STATS=y TCP_RTX_HYBRID=y RECENT_MAX=16 -e TCP_RTX_CACHE -e TCP_RTX_TAIL
 

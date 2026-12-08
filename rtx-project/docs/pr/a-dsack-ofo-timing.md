@@ -24,7 +24,7 @@ D의 패킷 시험 `DSACK_OFO`(`tests/runtime/packet_peer.c` 시나리오 6)는 
 
 ## 3. 검증 방법과 결과
 
-환경: Claude 클라우드 x86_64, gcc 13.3.0, QEMU TCG 1 vCPU/512MiB, tinyconfig + TUN·NET_NS·IPv6(HZ=250). 커널 소스 `78ddfe8`(= main `f78f562` 트리). peer는 D의 `packet_peer.c` + `native_packet_main.c`를 정적 빌드해 `unshare -n`으로 매번 새 네트워크 네임스페이스에서 실행(D의 native 방식과 같은 진입점). 재현: `rtx-project/evidence/A/1123_dsack_ofo/tools/run.sh`, 요약: `tools/summarize.py logs/*.txt`(→ `summary.txt`).
+환경: 클라우드 x86_64, gcc 13.3.0, QEMU TCG 1 vCPU/512MiB, tinyconfig + TUN·NET_NS·IPv6(HZ=250). 커널 소스 `78ddfe8`(= main `f78f562` 트리). peer는 D의 `packet_peer.c` + `native_packet_main.c`를 정적 빌드해 `unshare -n`으로 매번 새 네트워크 네임스페이스에서 실행(D의 native 방식과 같은 진입점). 재현: `rtx-project/evidence/A/1123_dsack_ofo/tools/run.sh`, 요약: `tools/summarize.py logs/*.txt`(→ `summary.txt`).
 
 | 실험 | peer 변형 | 커널 | 10ms 시점 0/0 비율 | 이후 상태 | 비고 |
 |---|---|---|---|---|---|

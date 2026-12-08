@@ -1,9 +1,9 @@
 # STATS v2 objdiff 2026-11-16
-# machine: x86_64 (Claude cloud), compiler: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+# machine: x86_64 (cloud), compiler: gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
 # base: origin/main ff2325b, target: a/stats-v2 kernel commit (patch-id 337d475)
 # config: x86_64_defconfig, TCP_RTX_STATS=n, TCP_RTX_DEBUG=n
 # method: objdump -d --no-show-raw-insn, addresses/offsets normalized, sha1 of result (first 12)
-# note: _ref - made with a temporary script in the Claude session (same method as a_objdiff.sh, which is not on main yet). Regenerate with a_objdiff.sh after patch 0006 lands.
+# note: _ref - made with a temporary script in the cloud session (same method as a_objdiff.sh, which is not on main yet). Regenerate with a_objdiff.sh after patch 0006 lands.
 
 ## RB backend
 net/ipv4/tcp.o               SAME c6cc9b51f40c c6cc9b51f40c
