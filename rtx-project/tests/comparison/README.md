@@ -26,3 +26,7 @@ python3 rtx-project/tests/comparison/figure.py "$run/tables" "$run/tables/compar
 ```
 
 `tcp.csv`의 busy ns/byte는 게스트 전체의 CPU 시간이다. `peer_user_s`와 `peer_system_s`는 두 endpoint 프로세스의 시작·종료 비용까지 포함한다. `queue-counters.csv`의 `n_le16`은 ACK 시점에 N≤16이었던 횟수이고 `l_sum / ack_clean`은 같은 시점의 평균 LIST 길이다. `operations.csv`의 연산 시간은 각 부팅의 중앙값이다. 묶음 unlink는 N부터 빈 큐까지 가장 오래된 skb부터 제거하는 구간을 평균낸다.
+
+## 포화 삽입 비교
+
+빈 큐, 포화 큐, 시작 TREE 길이를 맞춘 대조를 실행하려면 별도 모드 `saturated-append`를 사용한다. [비교 조건, 실행 명령 및 검증 기록](../../docs/pr/saturated-append-cost.md)
