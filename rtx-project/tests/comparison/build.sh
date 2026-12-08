@@ -12,7 +12,9 @@ if [[ -n $(git status --porcelain) ]]; then
     exit 1
 fi
 mkdir -p "$dest" /out16
-makek() { make -j6 -s O=/out16 ARCH=arm64 "$@"; }
+jobs=6
+if [[ ${EXPERIMENT:-} == saturated-append ]]; then jobs=2; fi
+makek() { make -j"$jobs" -s O=/out16 ARCH=arm64 "$@"; }
 shift 2
 if [[ $# -eq 0 ]]; then
     set -- v3 v4 v0 v1 rb-basic rb-cache v4-k4 v4-stats v3-stats v3-micro v4-micro v3-batch-micro v4-batch-micro
@@ -34,7 +36,10 @@ for name in "$@"; do
         mkdir -p "$h"
         for file in benchmark.c hooks.h apply_overlay.py; do git show "$fixture:rtx-project/tests/benchmark/$file" > "$h/$file"; done
         python3 "$h/apply_overlay.py" "$src" "$h" "$dir" --mode performance
-        cat "$recipe/lookup-unlink.c" >> net/ipv4/tcp_output.c
+        case "$name" in
+            v[34]-sat-micro|v4-sat-stats-micro) cat "$recipe/saturated-append.c" >> net/ipv4/tcp_output.c ;;
+            *) cat "$recipe/lookup-unlink.c" >> net/ipv4/tcp_output.c ;;
+        esac
         if [[ $name == *-batch-micro ]]; then cat "$recipe/batch-append.c" >> net/ipv4/tcp_output.c; fi
     fi
     cp "$recipe/mini.config" "$dir/requested.config"
@@ -42,7 +47,7 @@ for name in "$@"; do
     if [[ $name == rb-cache ]]; then echo 'CONFIG_TCP_RTX_CACHE=y' >> "$dir/requested.config"; fi
     case "$name" in v4*) echo 'CONFIG_TCP_RTX_HYBRID=y' >> "$dir/requested.config"; echo 'CONFIG_TCP_RTX_RECENT_MAX=16' >> "$dir/requested.config";; esac
     if [[ $name == v4-k4 ]]; then sed -i 's/MAX=16/MAX=4/' "$dir/requested.config"; fi
-    case "$name" in *-stats) echo 'CONFIG_TCP_RTX_STATS=y' >> "$dir/requested.config";; esac
+    case "$name" in *-stats|v4-sat-stats-micro) echo 'CONFIG_TCP_RTX_STATS=y' >> "$dir/requested.config";; esac
     KCONFIG_ALLCONFIG="$dir/requested.config" makek allnoconfig >"$dir/build.log" 2>&1
     cp /out16/.config "$dir/kernel.config"
     for opt in NET_NS VETH NET_SCH_NETEM VIRTIO_CONSOLE VIRTIO_PCI PCI_HOST_GENERIC BLK_DEV_INITRD; do grep -qx "CONFIG_$opt=y" "$dir/kernel.config"; done
